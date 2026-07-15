@@ -133,10 +133,11 @@ namespace UnityEditorInternal.Enemeteen {
 			}
 
 			private Vector2 k_KeyframeScalingOffset() {
-				return new Vector2(
-					Mathf.Clamp( (EditorGUIUtility.pixelsPerPoint-1)*m_DefaultDopeKeyIcon.width, 0 , m_DefaultDopeKeyIcon.width/4),
-					Mathf.Clamp( (EditorGUIUtility.pixelsPerPoint-1)*m_DefaultDopeKeyIcon.height, 0 , m_DefaultDopeKeyIcon.height/4)
-				);
+				if (EditorGUIUtility.pixelsPerPoint == 1) {
+					return new Vector2(0,0);
+				} else {
+					return new Vector2(m_DefaultDopeKeyIcon.height/4, m_DefaultDopeKeyIcon.height/4);
+				}
 			}
 
 			public void AddUnselectedKey(DrawElement element) {
