@@ -132,6 +132,10 @@ namespace UnityEditorInternal.Enemeteen {
 				m_DragDropKeysRenderer.Render();
 			}
 
+			private Vector2 k_KeyframeScalingOffset() {
+				return new Vector2( (EditorGUIUtility.pixelsPerPoint-1)*m_DefaultDopeKeyIcon.width, (EditorGUIUtility.pixelsPerPoint-1)*m_DefaultDopeKeyIcon.height );
+			}
+
 			public void AddUnselectedKey(DrawElement element) {
 				// Control point has a specific texture (sprite image).
 				// This will not be batched rendered and must be handled separately.
@@ -141,6 +145,7 @@ namespace UnityEditorInternal.Enemeteen {
 				else {
 					Rect rect = element.position;
 					rect.size = new Vector2(m_DefaultDopeKeyIcon.width, m_DefaultDopeKeyIcon.height);
+					rect.center = rect.center - k_KeyframeScalingOffset();
 					m_UnselectedKeysRenderer.AddPoint(rect, element.color);
 				}
 			}
@@ -154,6 +159,7 @@ namespace UnityEditorInternal.Enemeteen {
 				else {
 					Rect rect = element.position;
 					rect.size = new Vector2(m_DefaultDopeKeyIcon.width, m_DefaultDopeKeyIcon.height);
+					rect.center = rect.center - k_KeyframeScalingOffset();
 					m_SelectedKeysRenderer.AddPoint(rect, element.color);
 				}
 			}
@@ -167,6 +173,7 @@ namespace UnityEditorInternal.Enemeteen {
 				else {
 					Rect rect = element.position;
 					rect.size = new Vector2(m_DefaultDopeKeyIcon.width, m_DefaultDopeKeyIcon.height);
+					rect.center = rect.center - k_KeyframeScalingOffset();
 					m_DragDropKeysRenderer.AddPoint(rect, element.color);
 				}
 			}
