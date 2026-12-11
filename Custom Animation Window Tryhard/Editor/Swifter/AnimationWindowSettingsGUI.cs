@@ -41,6 +41,8 @@ class AnimationWindowSettingsGUI
         new GUIContent("BPM", "The beats per minute of the audio.");
     private static GUIContent s_WaveformColorField =
         new GUIContent("Waveform Color", "The color of the waveform for the audio visualization.");
+    private static GUIContent s_ScrubbingEnabledField =
+        new GUIContent("Scrubbing Enabled", "Whether to play snippets of audio while adjusting time.");
 
     private static GUIContent s_BpmGuideField =
         new GUIContent("BPM Guide Enabled", "Whether to enable BPM guides.");
@@ -166,6 +168,10 @@ class AnimationWindowSettingsGUI
 
         BeginHorizontal();
         audioControls.m_latencyMilliseconds = EditorGUILayout.IntField(s_LatencyCompensationField, audioControls.m_latencyMilliseconds);
+        EndHorizontal();
+
+        BeginHorizontal();
+        audioControls.m_scrubbingEnabled = EditorGUILayout.Toggle(s_ScrubbingEnabledField, audioControls.m_scrubbingEnabled);
         EndHorizontal();
 
         VerticalSpace();
