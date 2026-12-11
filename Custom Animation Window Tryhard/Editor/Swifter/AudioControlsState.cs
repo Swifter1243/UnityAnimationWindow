@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ using UnityEngine;
 public class AudioControlsState : PlayerPrefsSerializer
 {
     [SerializeField] public bool m_isAudioEnabled = false;
+    [SerializeField] public bool m_scrubbingEnabled = false;
     [SerializeField] public Color m_waveformColor = new Color(0, 0.4f, 0.5f, 1);
     [SerializeField] public bool m_bpmGuideEnabled = false;
     [SerializeField] public float m_bpm = 60f;
@@ -16,6 +18,8 @@ public class AudioControlsState : PlayerPrefsSerializer
 
     private AudioClip _m_audioClip;
     private AudioClip m_audioClipVolumeAdjusted;
+
+    private int m_scrubCount = 0;
 
     protected override string PlayerPrefsKey => "AudioControlsState_";
 
@@ -40,6 +44,7 @@ public class AudioControlsState : PlayerPrefsSerializer
         {
             m_audioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
         }
+        m_scrubbingEnabled = LoadBool("scrubbingEnabled");
         m_waveformColor = LoadColor("waveformColor", new Color(0, 0.4f, 0.5f, 1));
         m_bpmGuideEnabled = LoadBool("bpmGuideEnabled");
         m_bpm = Mathf.Max(1, LoadFloat("bpm", 60));
@@ -57,6 +62,7 @@ public class AudioControlsState : PlayerPrefsSerializer
             string path = AssetDatabase.GetAssetPath(m_audioClip);
             SaveString("audioClipPath", path);
         }
+        SaveBool("scrubbingEnabled", m_scrubbingEnabled);
         SaveColor("waveformColor", m_waveformColor);
         SaveBool("bpmGuideEnabled", m_bpmGuideEnabled);
         SaveFloat("bpm", m_bpm);
@@ -91,5 +97,24 @@ public class AudioControlsState : PlayerPrefsSerializer
     {
         StopAudio();
         PlayAudio(time);
+    }
+
+    public async void PlayScrub(float time)
+    {
+        if (!m_isAudioEnabled || !m_scrubbingEnabled)
+        {
+            return;
+        }
+
+        RestartAudio(time);
+        m_scrubCount++;
+
+        await Task.Delay(50);
+
+        m_scrubCount--;
+        if (m_scrubCount == 0 && !AnimationMode.InAnimationPlaybackMode())
+        {
+            StopAudio();
+        }
     }
 }

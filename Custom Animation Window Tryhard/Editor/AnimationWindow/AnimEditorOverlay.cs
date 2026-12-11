@@ -62,7 +62,6 @@ namespace UnityEditorInternal.Enemeteen {
 
 		private bool OnStartDragPlayHead(Event evt) {
 			state.controlInterface.StopPlayback();
-			state.controlInterface.StartScrubTime();
 			state.controlInterface.SetCurrentTime(MousePositionToTime(evt));
 
 			if (state.particleSystemControlsState.m_isParticlePlaybackEnabled)
@@ -79,7 +78,6 @@ namespace UnityEditorInternal.Enemeteen {
 		}
 
 		private bool OnEndDragPlayHead(Event evt) {
-			state.controlInterface.EndScrubTime();
 			return true;
 		}
 

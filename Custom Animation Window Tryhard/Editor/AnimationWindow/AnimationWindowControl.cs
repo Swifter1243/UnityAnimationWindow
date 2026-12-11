@@ -157,14 +157,6 @@ namespace UnityEditorInternal.Enemeteen {
 		public AnimationKeyTime time => m_Time;
 
 
-		public void StartScrubTime() {
-			// nothing to do...
-		}
-
-		public void EndScrubTime() {
-			// nothing to do...
-		}
-
 		public void GoToPreviousFrame() {
 			SetCurrentFrame(time.frame - 1);
 		}
@@ -244,6 +236,7 @@ namespace UnityEditorInternal.Enemeteen {
 				StartPreview();
 				ClearCandidates();
 				ResampleAnimation();
+				state.audioControlsState.PlayScrub(time.time + state.GetAudioSecondOffset());
 			}
 		}
 
